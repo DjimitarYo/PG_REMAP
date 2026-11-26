@@ -1,0 +1,33 @@
+{
+  "id": "a32cb9fa-971e-4ca8-a6b4-7de0d56ba69f",
+  "name": "Posting Group Remap",
+  "publisher": "Intelligent Systems",
+  "version": "29.0.0.0",
+  "brief": "Remap migrated posting group codes to new codes with a mapping stored in Business Central.",
+  "description": "Mapping sets old code -> new code per posting group type (with customer/vendor and old VAT business group context), field registry of every place that holds a posting group, Validate, Dry Run, Apply and Delete Old Codes with a run log.",
+  "privacyStatement": "https://www.isystems.bg/",
+  "EULA": "https://www.isystems.bg/",
+  "help": "https://www.isystems.bg/",
+  "url": "https://www.isystems.bg/",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": 58000,
+      "to": 58099
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  },
+  "runtime": "17.0",
+  "target": "Cloud",
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ]
+}

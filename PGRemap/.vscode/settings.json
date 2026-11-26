@@ -1,0 +1,11 @@
+{
+  "al.enableCodeAnalysis": true,
+  "al.enableCodeActions": true,
+  "al.ruleSetPath": "PGR.ruleset.json",
+  "al.codeAnalyzers": [
+    "${PerTenantExtensionCop}",
+    "${AppSourceCop}",
+    "${CodeCop}",
+    "${UICop}"
+  ]
+}

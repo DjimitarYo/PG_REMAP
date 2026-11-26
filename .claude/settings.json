@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "intelligent-systems-agents": {
+      "source": {
+        "source": "github",
+        "repo": "isystems-group/BC_Agents"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "is-bc@intelligent-systems-agents": true
+  }
+}

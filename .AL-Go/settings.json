@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.1/.Modules/settings.schema.json",
+  "country": "w1",
+  "appFolders": [
+    "PGRemap"
+  ],
+  "testFolders": [],
+  "bcptTestFolders": [],
+  "appSourceCopMandatoryAffixes": [
+    "PGR"
+  ],
+  "githubRunner": "self-hosted",
+  "doNotBuildTests": true,
+  "memoryLimit": "16G",
+  "useCompilerFolder": true,
+  "doNotPublishApps": true,
+  "environments": [
+    "ORANGE_DEV"
+  ],
+  "DeployToORANGE_DEV": {
+    "EnvironmentName": "ORANGE_DEV",
+    "Branches": [
+      "main"
+    ],
+    "Scope": "PTE",
+    "SyncMode": "Add",
+    "ContinuousDeployment": false
+  },
+  "appDependencyProbingPaths": [],
+  "enableAppSourceCop": false,
+  "enablePerTenantExtensionCop": true,
+  "installApps": [],
+  "repoVersion": "29.0",
+  "DeliverToStorage": {
+    "CreateContainerIfNotExist": true
+  }
+}

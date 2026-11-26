@@ -1,0 +1,25 @@
+{
+  "name": "PG_REMAP ruleset",
+  "rules": [
+    {
+      "id": "AS0051",
+      "action": "Info"
+    },
+    {
+      "id": "AS0084",
+      "action": "None"
+    },
+    {
+      "id": "AS0013",
+      "action": "None"
+    },
+    {
+      "id": "AA0072",
+      "action": "None"
+    },
+    {
+      "id": "AA0470",
+      "action": "None"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+    "workflowSchedule": {
+        "cron": "0 0 4/14 * *"
+    },
+    "commitOptions": {
+        "messageSuffix": "[AL-GO]",
+        "createPullRequest": false,
+        "pullRequestAutoMerge": false,
+        "pullRequestLabels": []
+    }
+}

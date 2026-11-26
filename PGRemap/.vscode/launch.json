@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ORANGE_DEV",
+      "request": "launch",
+      "type": "al",
+      "authentication": "AAD",
+      "breakOnError": true,
+      "launchBrowser": true,
+      "environmentType": "Sandbox",
+      "environmentName": "ORANGE_DEV",
+      "tenant": "e5b6fc74-810e-43f9-8122-75dd2a14393f",
+      "server": "https://businesscentral.dynamics.com/",
+      "schemaUpdateMode": "Synchronize"
+    },
+    {
+      "type": "al",
+      "request": "launch",
+      "name": "ORANGE",
+      "server": "http://dsisso108/",
+      "port": 10149,
+      "serverInstance": "ORANGE",
+      "authentication": "Windows",
+      "breakOnError": true,
+      "launchBrowser": true,
+      "enableLongRunningSqlStatements": true,
+      "enableSqlInformationDebugger": true,
+      "schemaUpdateMode": "ForceSync"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": ".AL-Go"
+    },
+    {
+      "path": ".github"
+    },
+    {
+      "path": "PGRemap"
+    },
+    {
+      "path": ".claude"
+    }
+  ],
+  "settings": {
+    "powershell.cwd": "PGRemap"
+  }
+}
