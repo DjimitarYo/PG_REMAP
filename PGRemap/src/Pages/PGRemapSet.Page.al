@@ -27,7 +27,7 @@ page 58001 "PG Remap Set PGR"
                 }
                 field("Last Valid. Error Count"; Rec."Last Valid. Error Count")
                 {
-                    ToolTip = 'Specifies the number of errors found by the last validation, incl. errors that do not belong to a line (unmapped codes, missing posting setups, duplicate keys).';
+                    ToolTip = 'Specifies the number of errors found by the last validation, incl. errors that do not belong to a line (unmapped codes, duplicate keys). Missing posting setup combinations are warnings (W5).';
                     StyleExpr = ErrorStyle;
                 }
                 field("Last Valid. Warning Count"; Rec."Last Valid. Warning Count")

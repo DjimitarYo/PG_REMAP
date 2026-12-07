@@ -50,7 +50,8 @@ Origin: Jira ORANGEBCIMPL-418 (brief `PG-REMAP.md`, rules R1-R15, acceptance cri
 - Extra error **E6**: a New Code that is itself the old code of another Map line (chain A->B->C); without it a second Apply would change the data again (AC6).
 - A Map line whose New Code equals the Old Code is stored as Keep, so Delete Old Codes never treats it as an old code.
 - E1 counts only codes used in the data; a group-table code that no line uses is warning W2.
-- E5 follows the brief: Customer / Vendor Gen. Bus. x Item / G/L Account / Resource / Item Charge Gen. Prod. (same for VAT), Location (incl. blank) x Inventory Posting Group of inventory items, plus the old setup rows converted through the mapping.
+- W5 (was E5) follows the brief: Customer / Vendor Gen. Bus. x Item / G/L Account / Resource / Item Charge Gen. Prod. (same for VAT), Location (incl. blank) x Inventory Posting Group of inventory items, plus the old setup rows converted through the mapping.
+- W5 is a warning since 2026-12-07 (Mila, ORANGEBCIMPL-418): many combinations are never posted, so a missing General / VAT / Inventory Posting Setup row is logged but does not block Apply. A combination that is really used fails at posting time, so review the W5 lines in the log before Apply.
 - Commit Per Table (setup, default on): each table runs isolated; an error in one table ends the run as Applied with Errors and the other tables continue.
 
 ## Not done yet

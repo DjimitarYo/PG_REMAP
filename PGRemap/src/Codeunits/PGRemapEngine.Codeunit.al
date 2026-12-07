@@ -110,9 +110,9 @@ codeunit 58002 "PG Remap Engine PGR"
         ChainTxt: Label 'E6: New Code %1 is itself an old code mapped to %2. A second Apply would change it again.', Comment = '%1 = new code, %2 = next code';
         UnusedTxt: Label 'W4: the old code is not used in any enabled field.';
         DuplicateKeyTxt: Label 'E4: after Apply two records get the same primary key %1.', Comment = '%1 = key';
-        GenSetupMissingTxt: Label 'E5: General Posting Setup %1 / %2 is missing.', Comment = '%1 = gen. bus., %2 = gen. prod.';
-        VATSetupMissingTxt: Label 'E5: VAT Posting Setup %1 / %2 is missing.', Comment = '%1 = VAT bus., %2 = VAT prod.';
-        InvSetupMissingTxt: Label 'E5: Inventory Posting Setup %1 / %2 is missing.', Comment = '%1 = location, %2 = inventory posting group';
+        GenSetupMissingTxt: Label 'W5: General Posting Setup %1 / %2 is missing.', Comment = '%1 = gen. bus., %2 = gen. prod.';
+        VATSetupMissingTxt: Label 'W5: VAT Posting Setup %1 / %2 is missing.', Comment = '%1 = VAT bus., %2 = VAT prod.';
+        InvSetupMissingTxt: Label 'W5: Inventory Posting Setup %1 / %2 is missing.', Comment = '%1 = location, %2 = inventory posting group';
         AccountMissingTxt: Label 'W1: account %1 in %2 does not exist.', Comment = '%1 = account, %2 = place';
         AccountNotPostingTxt: Label 'W1: account %1 in %2 is not a posting account.', Comment = '%1 = account, %2 = place';
         AccountBlockedTxt: Label 'W1: account %1 in %2 is blocked.', Comment = '%1 = account, %2 = place';
@@ -911,7 +911,7 @@ codeunit 58002 "PG Remap Engine PGR"
     end;
     #endregion
 
-    #region E5: posting setup combinations
+    #region W5: posting setup combinations (warning, does not block Apply; was E5 until 2026-12-07)
     local procedure CheckPostingSetups()
     var
         GenBusCodes: Dictionary of [Code[20], Boolean];
@@ -1133,28 +1133,29 @@ codeunit 58002 "PG Remap Engine PGR"
                     begin
                         Exists := GeneralPostingSetup.Get(FirstCode, SecondCode);
                         if not Exists then
-                            LogSetupError(Database::"General Posting Setup", Enum::"PG Remap Group Type PGR"::"Gen. Business", FirstCode, SecondCode, StrSubstNo(GenSetupMissingTxt, FirstCode, SecondCode));
+                            LogSetupWarning(Database::"General Posting Setup", Enum::"PG Remap Group Type PGR"::"Gen. Business", FirstCode, SecondCode, StrSubstNo(GenSetupMissingTxt, FirstCode, SecondCode));
                     end;
                 2:
                     begin
                         Exists := VATPostingSetup.Get(FirstCode, SecondCode);
                         if not Exists then
-                            LogSetupError(Database::"VAT Posting Setup", Enum::"PG Remap Group Type PGR"::"VAT Business", FirstCode, SecondCode, StrSubstNo(VATSetupMissingTxt, FirstCode, SecondCode));
+                            LogSetupWarning(Database::"VAT Posting Setup", Enum::"PG Remap Group Type PGR"::"VAT Business", FirstCode, SecondCode, StrSubstNo(VATSetupMissingTxt, FirstCode, SecondCode));
                     end;
                 3:
                     begin
                         Exists := InventoryPostingSetup.Get(FirstCode, SecondCode);
                         if not Exists then
-                            LogSetupError(Database::"Inventory Posting Setup", Enum::"PG Remap Group Type PGR"::Inventory, FirstCode, SecondCode, StrSubstNo(InvSetupMissingTxt, FirstCode, SecondCode));
+                            LogSetupWarning(Database::"Inventory Posting Setup", Enum::"PG Remap Group Type PGR"::Inventory, FirstCode, SecondCode, StrSubstNo(InvSetupMissingTxt, FirstCode, SecondCode));
                     end;
             end;
         end;
     end;
 
-    local procedure LogSetupError(TableNo: Integer; GroupType: Enum "PG Remap Group Type PGR"; FirstCode: Code[20]; SecondCode: Code[20]; MessageText: Text)
+    local procedure LogSetupWarning(TableNo: Integer; GroupType: Enum "PG Remap Group Type PGR"; FirstCode: Code[20]; SecondCode: Code[20]; MessageText: Text)
     begin
-        PGRemapMgt.LogEntry(TableNo, 0, GroupType, FirstCode, SecondCode, 0, Enum::"PG Remap Result PGR"::Error, MessageText);
-        NonLineErrorCount += 1;
+        // ORANGEBCIMPL-418 (Mila, 2026-12-04): many combinations are never posted, so a missing one must not block Apply
+        PGRemapMgt.LogEntry(TableNo, 0, GroupType, FirstCode, SecondCode, 0, Enum::"PG Remap Result PGR"::Warning, MessageText);
+        WarningCount += 1;
     end;
     #endregion
 

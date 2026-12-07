@@ -29,7 +29,8 @@ Implements the Jira story and the brief `PG-REMAP.md` (attached to ORANGEBCIMPL-
 - Added error **E6**: a New Code that is itself the old code of another Map line (chain A->B->C). Without it a second Apply would change the data again (AC6).
 - A Map line whose New Code equals the Old Code is stored as Keep (import and page), so Delete Old Codes never treats it as an old code.
 - E1 counts only codes used in the data. A group-table code that no line uses is warning W2 (the new groups from the Config. Package are in the same tables).
-- E5 follows the brief: Customer/Vendor Gen. Bus. x Item/G/L Account/Resource/Item Charge Gen. Prod. (same for VAT), Location (incl. blank) x Inventory Posting Group of inventory items, plus the old setup rows converted through the mapping (all candidate new codes of a context-split old code).
+- W5 (was E5) follows the brief: Customer/Vendor Gen. Bus. x Item/G/L Account/Resource/Item Charge Gen. Prod. (same for VAT), Location (incl. blank) x Inventory Posting Group of inventory items, plus the old setup rows converted through the mapping (all candidate new codes of a context-split old code).
+- W5 is a warning since 2026-12-07 (Mila, ORANGEBCIMPL-418): many combinations are never posted, so a missing General / VAT / Inventory Posting Setup row is logged but does not block Apply. A combination that is really used fails at posting time, so review the W5 lines in the log before Apply.
 - Excel import accepts the export columns and the Gap-Fit sheet "Мапинг" (Bulgarian headers; "Клиенти, VAT Bus = X" is split into Context Customer + Context VAT Bus. Code X; missing Action = Map).
 - Load Old Codes skips codes that are already a New Code of the set: import the mapping first, then Load Old Codes.
 - One permission set `PG Remap PGR` (table data, codeunits, pages).
